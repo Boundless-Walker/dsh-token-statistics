@@ -321,8 +321,8 @@ test('费用解析：总花费并入 function_series 函数调用费用，与 se
   }), AdapterError);
 });
 
-test('固定历史下界：默认从 2026-07-01 回补，不随年份或时区滚动', () => {
-  assert.equal(HISTORY_START_DATE, '2026-07-01');
+test('固定历史下界：默认从开放平台最早日期 2024-04-26 回补，不随年份或时区滚动', () => {
+  assert.equal(HISTORY_START_DATE, '2024-04-26');
   const cases = [
     [Date.UTC(2026, 6, 1, 4, 0, 0), 8 * 3600],
     [Date.UTC(2026, 11, 29, 4, 0, 0), 8 * 3600],
@@ -332,16 +332,16 @@ test('固定历史下界：默认从 2026-07-01 回补，不随年份或时区�
   ];
   for (const [nowMs, tzOffsetSeconds] of cases) {
     const windows = planSyncWindows(nowMs, tzOffsetSeconds, { chunkDays: 30 });
-    assert.equal(windows[0].startDate, '2026-07-01');
+    assert.equal(windows[0].startDate, '2024-04-26');
     assert.equal(windows[windows.length - 1].endDate, todayLocalDate(nowMs, tzOffsetSeconds));
     // 所有窗口连续无重叠，且不会回补下界之前的数据。
     for (let i = 1; i < windows.length; i += 1) {
       assert.equal(addDays(windows[i - 1].endDate, 1), windows[i].startDate);
     }
-    assert.equal(windows.every(w => w.startDate >= '2026-07-01'), true);
+    assert.equal(windows.every(w => w.startDate >= '2024-04-26'), true);
   }
   // 下界之前不产生任何同步窗口。
-  assert.deepEqual(planSyncWindows(Date.UTC(2026, 5, 30, 15, 59, 59), 8 * 3600, { chunkDays: 30 }), []);
+  assert.deepEqual(planSyncWindows(Date.UTC(2024, 3, 25, 15, 59, 59), 8 * 3600, { chunkDays: 30 }), []);
 });
 
 test('费用解析：十进制精确相加、多币种、负数调整项、严格失败', () => {
