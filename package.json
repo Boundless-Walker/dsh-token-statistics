@@ -1,6 +1,6 @@
 {
   "name": "dsh-token-statistics",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "在 DSH NEXT 中查看 DeepSeek 开放平台官方 API Token 用量、花费与平均 Token 成本统计",
   "license": "MIT",
   "keywords": [
