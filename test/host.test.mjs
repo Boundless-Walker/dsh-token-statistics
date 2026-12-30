@@ -15,7 +15,7 @@ import {
   addDecimalStrings,
   countSnapshotRecords,
   HISTORY_START_DATE,
-  WINDOWS_DEFAULT_DATA_ROOT,
+  WINDOWS_PREVIOUS_DATA_ROOT,
   defaultDataRoot,
   defaultLegacyDataRoot,
   defaultPreferences,
@@ -950,12 +950,11 @@ test('迁移进行中拒绝同步/切换；本地数据可重启读取', async (
   await rm(root, { recursive: true, force: true });
 });
 
-test('默认保存位置：Windows 默认 D 盘，1.1.2 旧默认目录仅用于迁移', () => {
-  assert.equal(WINDOWS_DEFAULT_DATA_ROOT, 'D:\\DSH-Token-Statistics');
-  assert.equal(defaultDataRoot({ LOCALAPPDATA: 'C:\\Users\\demo\\AppData\\Local' }, 'win32'), 'D:\\DSH-Token-Statistics');
-  assert.equal(defaultLegacyDataRoot({ LOCALAPPDATA: 'C:\\Users\\demo\\AppData\\Local' }, 'win32'), 'C:\\Users\\demo\\AppData\\Local\\dsh-token-statistics');
-  // 未提供 LOCALAPPDATA 时从 USERPROFILE 推导旧默认目录。
-  assert.equal(defaultLegacyDataRoot({ USERPROFILE: 'C:\\Users\\demo' }, 'win32'), 'C:\\Users\\demo\\AppData\\Local\\dsh-token-statistics');
+test('默认保存位置：Windows 使用用户本地应用数据目录，旧 D 盘目录仅用于迁移', () => {
+  assert.equal(WINDOWS_PREVIOUS_DATA_ROOT, 'D:\\DSH-Token-Statistics');
+  assert.equal(defaultDataRoot({ LOCALAPPDATA: 'C:\\Users\\demo\\AppData\\Local' }, 'win32'), join('C:\\Users\\demo\\AppData\\Local', 'dsh-token-statistics'));
+  assert.equal(defaultDataRoot({ USERPROFILE: 'C:\\Users\\demo' }, 'win32'), join('C:\\Users\\demo\\AppData\\Local', 'dsh-token-statistics'));
+  assert.equal(defaultLegacyDataRoot({ LOCALAPPDATA: 'C:\\Users\\demo\\AppData\\Local' }, 'win32'), 'D:\\DSH-Token-Statistics');
   assert.equal(defaultLegacyDataRoot({ LOCALAPPDATA: 'C:\\old' }, 'linux'), null);
 });
 
