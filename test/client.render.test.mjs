@@ -623,6 +623,32 @@ test('新增 9 种图型：均能在真实结构数据下渲染，气泡图例�
   }
 });
 
+test('趋势图图例：虚线用 SVG 虚线绘制，气泡大小使用独立气泡符号', async () => {
+  const view = makeLongView();
+  view.preferences = {
+    ...view.preferences,
+    trendChartMode: 'multi',
+    trendCharts: ['bubbleScatter', 'cumulativeIncrement', 'volatilityBand'],
+  };
+  const runtime = await new HookRuntime(makeFetch(view)).load();
+  runtime.render();
+  await runtime.flush();
+  const legendSvgs = collectNodes(runtime.tree, n => n.props && n.props.className === 'dshTokenStatsLegendLineSvg');
+  assert.equal(legendSvgs.length, 6, '气泡、累计和波动区间图共 6 个线条图例');
+  const dashedSvgs = legendSvgs.filter(svg => collectNodes(svg, n => n.type === 'line' && n.props.strokeDasharray === '4 4').length === 1);
+  assert.equal(dashedSvgs.length, 4, '4 个虚线图例都应通过 SVG strokeDasharray 绘制');
+  for (const svg of legendSvgs) {
+    assert.equal(svg.type, 'svg');
+    assert.equal(svg.props.viewBox, '0 0 26 10');
+  }
+  const bubbleIcons = collectNodes(runtime.tree, n => n.props && n.props.className === 'dshTokenStatsLegendBubble');
+  assert.equal(bubbleIcons.length, 1, '气泡大小图例应使用气泡符号而不是花费色块');
+  const bubbleLegendItem = runtime.find(n => n.props && n.props.key === 'bubble-size-cost');
+  assert.ok(bubbleLegendItem && runtime.textOf(bubbleLegendItem).includes('气泡大小：每日花费'));
+  assert.ok(!collectNodes(bubbleLegendItem, n => n.props && n.props.className === 'dshTokenStatsLegendDot').length);
+  runtime.unmount();
+});
+
 test('页面渲染：摘要卡同行展示总花费与平均成本；Token 类型可切多选', async () => {
   const view = makeView({}, { unit: 'million' });
   view.snapshot.costs = [
