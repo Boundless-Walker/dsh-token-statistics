@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Token Statistics",
+    "description": "View official DeepSeek Platform API token usage, cost, and average cost per unit of tokens for the signed-in account."
+  }
+}

@@ -1,0 +1,38 @@
+# Token 统计
+
+在 DSH NEXT 中查看当前登录的 DeepSeek 开放平台账号的官方 API Token 用量、花费与平均成本。
+
+## 功能
+
+- 汇总总 Token、总花费、平均成本与请求次数。
+- 支持按时间、模型、API Key、Token 类型筛选，并可切换展示单位与平均方式。
+- 按日展示 Token 类型构成、花费与模型分布。
+- 提供 13 种趋势图，可单图或多图展示，支持自适应宽度与 Ctrl + 滚轮缩放。
+- 右侧筛选区置顶，趋势图列表独立滚动。
+- 统计快照与筛选偏好保存在本机，可在页面底部更换保存位置。
+
+## 安装
+
+在 DSH NEXT 的插件管理或插件市场页面安装，或使用 DSH CLI：
+
+```sh
+dsh plugin --profile <profile> add github:Boundless-Walker/dsh-token-statistics
+```
+
+需要 DSH `0.3.0-rc.3` 或更新的 0.3.x 版本，并先在 DSH 中登录 DeepSeek 账号。
+
+## 数据与隐私
+
+- 插件通过当前 DSH 账号会话请求 DeepSeek 开放平台官方用量数据，只访问 `https://platform.deepseek.com`。
+- 数据只保存在本机，不会上传到第三方服务。
+- 本机密钥文件 `secrets.json` 仅保存随机生成的 HMAC 密钥，用于生成匿名 API Key 标识，不包含账号密码或原始 API Key。
+
+## 开发与测试
+
+```sh
+node --test test/*.test.mjs
+```
+
+## 许可证
+
+[MIT](./LICENSE)
