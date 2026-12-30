@@ -35,6 +35,11 @@ dsh plugin --profile <profile> add github:Boundless-Walker/dsh-token-statistics
 node --test test/*.test.mjs
 ```
 
+## 兼容性声明
+
+- 本插件不会针对 DSH NEXT 的旧版本做兼容；如需继续使用旧版本，请勿更新本插件。
+- 本插件会尽量随 DSH NEXT 的更新而更新。
+
 ## 制作声明
 
 - 本项目由 deepseekV4.1f 制作。
