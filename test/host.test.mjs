@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 import {
   AdapterError,
@@ -950,10 +950,12 @@ test('迁移进行中拒绝同步/切换；本地数据可重启读取', async (
   await rm(root, { recursive: true, force: true });
 });
 
-test('默认保存位置：Windows 使用用户本地应用数据目录，旧 D 盘目录仅用于迁移', () => {
+test('默认保存位置：环境变量绝对路径优先，否则 Windows 使用用户本地应用数据目录', () => {
   assert.equal(WINDOWS_PREVIOUS_DATA_ROOT, 'D:\\DSH-Token-Statistics');
   assert.equal(defaultDataRoot({ LOCALAPPDATA: 'C:\\Users\\demo\\AppData\\Local' }, 'win32'), join('C:\\Users\\demo\\AppData\\Local', 'dsh-token-statistics'));
   assert.equal(defaultDataRoot({ USERPROFILE: 'C:\\Users\\demo' }, 'win32'), join('C:\\Users\\demo\\AppData\\Local', 'dsh-token-statistics'));
+  assert.equal(defaultDataRoot({ DSH_TOKEN_STATISTICS_DATA_DIR: 'D:\\workspace\\token-data', LOCALAPPDATA: 'C:\\Users\\demo\\AppData\\Local' }, 'win32'), resolve('D:\\workspace\\token-data'));
+  assert.equal(defaultDataRoot({ DSH_TOKEN_STATISTICS_DATA_DIR: 'relative\\data', LOCALAPPDATA: 'C:\\Users\\demo\\AppData\\Local' }, 'win32'), join('C:\\Users\\demo\\AppData\\Local', 'dsh-token-statistics'));
   assert.equal(defaultLegacyDataRoot({ LOCALAPPDATA: 'C:\\Users\\demo\\AppData\\Local' }, 'win32'), 'D:\\DSH-Token-Statistics');
   assert.equal(defaultLegacyDataRoot({ LOCALAPPDATA: 'C:\\old' }, 'linux'), null);
 });

@@ -10,7 +10,7 @@
 - 提供 13 种趋势图，可单图或多图展示，支持自适应宽度与 Ctrl + 滚轮缩放。
 - 右侧筛选区置顶，趋势图列表独立滚动。
 - 统计快照与筛选偏好保存在本机，可在页面底部更换保存位置。
-- 默认保存位置：Windows 为 `%LOCALAPPDATA%\dsh-token-statistics`，macOS 为 `~/Library/Application Support/dsh-token-statistics`，Linux 为 `~/.local/share/dsh-token-statistics`（或 `$XDG_DATA_HOME/dsh-token-statistics`）。
+- 默认保存位置：优先使用绝对路径环境变量 `DSH_TOKEN_STATISTICS_DATA_DIR` 指定的目录（也可在 DSH 插件配置中设置 `dataDir` 绝对路径）；未设置时 Windows 为 `%LOCALAPPDATA%\dsh-token-statistics`，macOS 为 `~/Library/Application Support/dsh-token-statistics`，Linux 为 `~/.local/share/dsh-token-statistics`（或 `$XDG_DATA_HOME/dsh-token-statistics`）。
 - 如检测到 1.1.3–1.2.1 使用的旧 Windows 默认目录 `D:\DSH-Token-Statistics` 且新目录为空，会只读复制旧数据到新的默认目录，旧目录保持不动。
 
 ## 安装
