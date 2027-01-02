@@ -42,7 +42,7 @@ node --test test/*.test.mjs
 
 ## 制作声明
 
-- 本项目由 LYF 制作。
+- 本项目由 Boundless Walker 制作。
 
 ## 许可证
 
