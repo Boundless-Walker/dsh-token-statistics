@@ -21,7 +21,7 @@
 dsh plugin --profile <profile> add github:Boundless-Walker/dsh-token-statistics
 ```
 
-需要 DSH `0.3.0-rc.3` 或更新的 0.3.x 版本，并先在 DSH 中登录 DeepSeek 账号。
+需要 DSH `0.4.0-rc.2` 或更新的 0.4.x 版本，并先在 DSH 中登录 DeepSeek 账号。
 
 ## 数据与隐私
 
