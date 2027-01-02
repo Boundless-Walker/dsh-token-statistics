@@ -33,8 +33,7 @@
     "cordis.patch.yml",
     "lib/**",
     "locale/**",
-    "README.md",
-    "test/**"
+    "README.md"
   ],
   "dsh": {
     "client": {
